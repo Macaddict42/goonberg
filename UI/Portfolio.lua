@@ -432,7 +432,7 @@ function T:Build(parent)
     GameTooltip:AddLine(FI.Tr("Net worth"))
     tipLine(("Gold, plus what your bags, bank, auctions up and mail (in your mailbox and on the way) would bring at %s prices, less the AH cut (%s)."):format(FI:MarketName(), FI:CutText()))
     tipLine("Auctions count at the market price of the auction house they're on, not your asking price.")
-    hint("Soulbound items and gear you're wearing don't count. An alt's gold and bags are as of when you last played them; their bank, when you last opened it.")
+    hint("Soulbound items and gear you're wearing don't count. An alt's gold and bags are as of when you last played them; their bank and mailbox, when you last opened them.")
     GameTooltip:Show()
   end)
   hit:SetScript("OnLeave", GameTooltip_Hide)
@@ -540,7 +540,7 @@ function T:CardTip(b)
     end
     hint("Mailbox contents are read each time you open it (COD mail you'd have to pay for isn't counted). Sales pay out an hour later; expired or cancelled auctions send the item back.")
   end
-  if (s.unpriced or 0) > 0 and b.key ~= "gold" and b.key ~= "mail" then
+  if (s.unpriced or 0) > 0 and b.key ~= "gold" then
     hint(("%s things have no price yet and count as nothing until a scan prices them."):format(FI.Number(s.unpriced)))
   end
   GameTooltip:Show()
